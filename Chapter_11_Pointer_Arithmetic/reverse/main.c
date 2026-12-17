@@ -16,17 +16,24 @@ void reverse(char *s) {
   }
 
   string_length = p - s;
+  printf("%d\n", string_length);
 
   char temp[50] = "";
 
-  for (int i = 0; i < string_length; i++) {
-    while (*p != *s) {
+  while (p != s) {
+    if (*p == '\0') {
       p--;
-      temp[i] = *p;
+      temp[0] = *p;
+    } else {
+      for (int i = 1; i < string_length; i++) {
+        p--;
+        temp[i] = *p;
+      }
     }
   }
+  temp[string_length] = '\0';
 
   printf("%s\n", temp);
 }
 
-int main(void) { reverse("Hello, World"); }
+int main(void) { reverse("Hello, World!"); }
