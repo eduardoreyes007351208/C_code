@@ -15,20 +15,17 @@ void reverse(char *s) {
     p++;
   }
 
+  // got the length of the string
   string_length = p - s;
-  printf("%d\n", string_length);
 
+  // initialize temp string to house reversed string
   char temp[50] = "";
 
+  // checks to see if pointer is at the address of first letter of string
   while (p != s) {
-    if (*p == '\0') {
+    for (int i = 0; i < string_length; i++) {
       p--;
-      temp[0] = *p;
-    } else {
-      for (int i = 1; i < string_length; i++) {
-        p--;
-        temp[i] = *p;
-      }
+      temp[i] = *p;
     }
   }
   temp[string_length] = '\0';
@@ -36,4 +33,14 @@ void reverse(char *s) {
   printf("%s\n", temp);
 }
 
-int main(void) { reverse("Hello, World!"); }
+int main(int argc, char *argv[]) {
+
+  if (argc < 2) {
+    printf("Please enter an argument\n");
+    return 1;
+  } else {
+    for (int i = 1; i < argc; i++) {
+      reverse(argv[i]);
+    }
+  }
+}
